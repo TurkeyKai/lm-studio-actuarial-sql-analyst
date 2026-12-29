@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Local LM Studio Actuarial SQL Analyst</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#fdfaf5,#fff4e6,#fae8d0);color:#3d2b1f;margin:0;padding:32px;}
+.wrap{max-width:960px;margin:0 auto;background:#fffcf8;border:1px solid #efd8c2;border-radius:18px;padding:32px;}
+h1{color:#7c2d12;margin-top:0;} h2{color:#9a3412;border-bottom:1px solid #efd8c2;padding-bottom:6px;}
+pre{background:#fff7ed;border:1px solid #fed7aa;padding:12px 16px;border-radius:10px;overflow-x:auto;color:#7c2d12;}
+table{width:100%;border-collapse:collapse;margin-top:12px;} th,td{padding:9px 12px;border-bottom:1px solid #f3e2cf;text-align:left;} th{background:#fff4e6;color:#7c2d12;}
+</style></head><body><div class="wrap">
+<h1>Privacy-First Local LM Studio Actuarial SQL Analyst</h1>
+<p><strong>Question:</strong> Show loss ratio by line of business &nbsp;|&nbsp; <strong>Engine Mode:</strong> <code>offline_fallback</code></p>
+<pre>SELECT line_of_business, COUNT(*) AS policies, ROUND(SUM(earned_premium), 2) AS earned_premium, ROUND(SUM(incurred_loss), 2) AS incurred_loss, ROUND(100.0 * SUM(incurred_loss) / SUM(earned_premium), 1) AS loss_ratio_pct FROM policies GROUP BY line_of_business ORDER BY loss_ratio_pct DESC</pre>
+<h2>Visual Metric Comparison (loss_ratio_pct)</h2>
+<svg viewBox="0 0 720 212" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="212" rx="12" fill="#fffcf8" stroke="#efd8c2"/><text x="16" y="38" font-size="13" fill="#3d2b1f" font-weight="700">Auto</text><rect x="155" y="24" width="420.0" height="22" rx="6" fill="#c2410c"/><text x="583.0" y="39" font-size="12" fill="#7c2d12" font-weight="700">83.2</text><text x="16" y="80" font-size="13" fill="#3d2b1f" font-weight="700">Property</text><rect x="155" y="66" width="405.9" height="22" rx="6" fill="#c2410c"/><text x="568.9" y="81" font-size="12" fill="#7c2d12" font-weight="700">80.4</text><text x="16" y="122" font-size="13" fill="#3d2b1f" font-weight="700">Commercial</text><rect x="155" y="108" width="350.3" height="22" rx="6" fill="#c2410c"/><text x="513.3" y="123" font-size="12" fill="#7c2d12" font-weight="700">69.4</text><text x="16" y="164" font-size="13" fill="#3d2b1f" font-weight="700">Life</text><rect x="155" y="150" width="8.0" height="22" rx="6" fill="#c2410c"/><text x="171.0" y="165" font-size="12" fill="#7c2d12" font-weight="700">0.0</text></svg>
+<h2>SQLite Query Results</h2>
+<table><thead><tr><th>line_of_business</th><th>policies</th><th>earned_premium</th><th>incurred_loss</th><th>loss_ratio_pct</th></tr></thead><tbody><tr><td>Auto</td><td>3</td><td>6550.0</td><td>5450.0</td><td>83.2</td></tr><tr><td>Property</td><td>3</td><td>4750.0</td><td>3820.0</td><td>80.4</td></tr><tr><td>Commercial</td><td>2</td><td>15700.0</td><td>10900.0</td><td>69.4</td></tr><tr><td>Life</td><td>2</td><td>2350.0</td><td>0.0</td><td>0.0</td></tr></tbody></table>
+</div></body></html>

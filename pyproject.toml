@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lm-studio-actuarial-sql-analyst"
+version = "0.1.0"
+description = "Privacy-first local LM Studio Natural-Language-to-SQL actuarial portfolio analyst on stdlib SQLite with read-only SQL safety guard"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kai Teng (TurkeyKai)" }]
+
+[project.scripts]
+lm-studio-actuarial-sql-analyst = "actuarial_sql.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
